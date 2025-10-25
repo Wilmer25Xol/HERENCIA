@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Herencia sencilla</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #333; }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #resultado {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Ejemplo sencillo de herencia</h1>
+  <p>Haz clic en los botones para ver los mensajes:</p>
+
+  <button onclick="perro.comer()">Perro comer</button>
+  <button onclick="perro.ladrar()">Perro ladrar</button>
+  <button onclick="gato.maullar()">Gato maullar</button>
+  <button onclick="carro.encender()">Carro encender</button>
+  <button onclick="carro.acelerar()">Carro acelerar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    // Clase padre 1
+    class Animal {
+      constructor(nombre) {
+        this.nombre = nombre;
+      }
+      comer() {
+        mostrar(this.nombre + " está comiendo.");
+      }
+    }
+
+    // Clase hija 1
+    class Perro extends Animal {
+      ladrar() {
+        mostrar(this.nombre + " está ladrando.");
+      }
+    }
+
+    // Clase hija 2
+    class Gato extends Animal {
+      maullar() {
+        mostrar(this.nombre + " está maullando.");
+      }
+    }
+
+    // Clase padre 2
+    class Vehiculo {
+      constructor(marca) {
+        this.marca = marca;
+      }
+      encender() {
+        mostrar(this.marca + " está encendido.");
+      }
+    }
+
+    // Clase hija 3
+    class Carro extends Vehiculo {
+      acelerar() {
+        mostrar(this.marca + " está acelerando.");
+      }
+    }
+
+    // Crear objetos
+    const perro = new Perro("Firulais");
+    const gato = new Gato("Michi");
+    const carro = new Carro("Toyota");
+
+    // Mostrar texto en pantalla
+    function mostrar(texto) {
+      document.getElementById("resultado").innerHTML += texto + "<br>";
+    }
+  </script>
+
+</body>
+</html>
